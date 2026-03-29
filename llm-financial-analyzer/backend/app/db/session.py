@@ -1,0 +1,3 @@
+mkdir FinReportAnalyzer
+cd FinReportAnalyzer
+mkdir backend frontend

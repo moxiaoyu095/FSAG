@@ -1,0 +1,3 @@
+mkdir FinReportAnalyzer
+cd FinReportAnalyzer
+git init
