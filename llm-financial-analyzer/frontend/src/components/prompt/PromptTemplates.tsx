@@ -1,0 +1,1 @@
+export default function PromptTemplates() { return null; }
