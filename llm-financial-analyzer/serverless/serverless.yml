@@ -1,0 +1,66 @@
+# =============================================================================
+# FSAG Serverless Deployment Configuration
+# Adapt for your cloud provider (Alibaba Cloud FC / AWS Lambda / Azure Functions)
+# =============================================================================
+
+service: fsag-serverless
+
+provider:
+  name: alibaba            # Change to 'aws' for Lambda
+  runtime: python3.12
+  region: cn-shanghai
+  memorySize: 512
+  timeout: 120
+  environment:
+    FUNCTION_SECRET: ${env:FUNCTION_SECRET}
+    SECRET_KEY: ${env:SECRET_KEY}
+    DATABASE_URL: ${env:DATABASE_URL}
+    QWEN_API_KEY: ${env:QWEN_API_KEY}
+    QWEN_MODEL: ${env:QWEN_MODEL}
+    QWEN_BASE_URL: ${env:QWEN_BASE_URL}
+    OPENAI_API_KEY: ${env:OPENAI_API_KEY}
+    ANTHROPIC_API_KEY: ${env:ANTHROPIC_API_KEY}
+    GEMINI_API_KEY: ${env:GEMINI_API_KEY}
+    DEEPSEEK_API_KEY: ${env:DEEPSEEK_API_KEY}
+    ZHIPU_API_KEY: ${env:ZHIPU_API_KEY}
+    ERNIE_API_KEY: ${env:ERNIE_API_KEY}
+    ERNIE_SECRET_KEY: ${env:ERNIE_SECRET_KEY}
+
+functions:
+  analysis:
+    handler: functions/analysis_func.handler
+    events:
+      - http:
+          path: /fn/analysis/*
+          method: GET
+
+  auth:
+    handler: functions/auth_func.handler
+    events:
+      - http:
+          path: /fn/auth/*
+          method: ANY
+
+  vote:
+    handler: functions/vote_func.handler
+    events:
+      - http:
+          path: /fn/vote/*
+          method: ANY
+
+  prompt:
+    handler: functions/prompt_func.handler
+    events:
+      - http:
+          path: /fn/prompt/*
+          method: ANY
+
+  llm:
+    handler: functions/llm_func.handler
+    events:
+      - http:
+          path: /fn/llm/*
+          method: POST
+
+plugins:
+  - serverless-aliyun-function-compute

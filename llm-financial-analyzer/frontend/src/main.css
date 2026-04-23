@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-apple-gray-900 dark:bg-apple-gray-950 dark:text-apple-gray-50 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .apple-button {
+    @apply px-4 py-2 rounded-apple font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+  
+  .apple-button-primary {
+    @apply bg-apple-blue text-white hover:bg-apple-blue/90 focus:ring-apple-blue/50;
+  }
+  
+  .apple-button-secondary {
+    @apply bg-apple-gray-100 text-apple-gray-800 hover:bg-apple-gray-200 dark:bg-apple-gray-800 dark:text-apple-gray-200 dark:hover:bg-apple-gray-700 focus:ring-apple-gray-400 dark:focus:ring-apple-gray-600;
+  }
+  
+  .apple-card {
+    @apply bg-white dark:bg-apple-gray-900 rounded-apple-lg shadow-apple p-6 transition-all duration-300;
+  }
+  
+  .apple-input {
+    @apply w-full px-4 py-2 border border-apple-gray-300 dark:border-apple-gray-700 rounded-apple bg-white dark:bg-apple-gray-800 text-apple-gray-900 dark:text-apple-gray-100 focus:outline-none focus:ring-2 focus:ring-apple-blue/50 focus:border-transparent transition-all duration-200;
+  }
+  
+  .apple-label {
+    @apply block text-sm font-medium text-apple-gray-700 dark:text-apple-gray-300 mb-1;
+  }
+  
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-apple-blue via-apple-purple to-apple-pink;
+  }
+  
+  .gradient-text-dark {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-apple-blue via-apple-yellow to-apple-orange;
+  }
+}

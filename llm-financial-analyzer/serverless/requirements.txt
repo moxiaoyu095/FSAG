@@ -1,0 +1,13 @@
+# Serverless functions reuse the backend's core packages.
+# These are the additional / common dependencies.
+fastapi>=0.111.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+python-dotenv>=1.0.0,<2.0.0
+# All backend dependencies are also required:
+pydantic-settings>=2.7.0,<3.0.0
+yfinance>=0.2.66,<0.3.0
+pandas>=2.2.0,<3.0.0
+openai>=1.58.0,<2.0.0
+bcrypt>=4.2.0,<5.0.0
+python-multipart>=0.0.9,<1.0.0
+cryptography>=44.0.0,<45.0.0
